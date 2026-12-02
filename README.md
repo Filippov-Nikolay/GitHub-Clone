@@ -50,5 +50,3 @@ docker compose down
 ## Как проверить авторизацию
 - После успешного логина/регистрации API возвращает `{ success: true, username: "..." }` — фронтенд переходит на `/<username>`.
 - Есть endpoint `GET /api/User/current`, который возвращает username из cookie при необходимости.
-
-Если хотите, могу добавить `.env.example` и подправить `docker-compose.yml` для чтения переменных окружения из `.env`.
