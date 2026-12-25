@@ -65,8 +65,10 @@ builder.Services.AddCors(options => {
 });
 builder.Services.AddControllers();
 builder.Services.AddSwaggerGen();
-builder.Services.AddAutoMapper(typeof(Program));
-builder.Services.AddAutoMapper(typeof(MappingProfile));
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.AddMaps(typeof(Program).Assembly, typeof(MappingProfile).Assembly);
+});
 
 
 builder.Services.AddTransient<IUnitOfWork, EFUnitOfWork>();
