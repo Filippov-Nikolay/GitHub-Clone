@@ -5,6 +5,7 @@ using CloneGitHub.BLL.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using CloneGitHub.Models;
 using MimeKit;
+using MailKit.Net.Smtp;
 using CloneGitHub.DAL.Entities;
 using System.Security.Claims;
 
@@ -293,14 +294,14 @@ namespace CloneGitHub.Controllers
             message.Subject = subject;
             message.Body = new TextPart("html") { Text = body };
 
-            using var client = new MailKit.Net.Smtp.SmtpClient();
+            using var client = new SmtpClient();
             await client.ConnectAsync("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
             await client.AuthenticateAsync(email, password);
             try
             {
                 client.ServerCertificateValidationCallback = (s, c, h, e) => true;
-                client.MessageSent += (sender, args) => Console.WriteLine("Message Sent: " + args.Response);
-                await client.SendAsync(message);
+                client.MessageSent += (sender, args) => Console.WriteLine("Message Sent: " + args.ResponseText);
+                await client.SendAsync(new SmtpSendRequest(message));
                 Console.WriteLine("Email sent!");
             }
             catch (Exception ex)
