@@ -1,7 +1,7 @@
 const browserHost = typeof window !== 'undefined' ? window.location.hostname : '';
 const browserOrigin = typeof window !== 'undefined' ? window.location.origin : '';
 const isLocalBrowser = browserHost === 'localhost' || browserHost === '127.0.0.1';
-const envApiBase = process.env.REACT_APP_API_BASE_BACKEND?.trim();
+const envApiBase = import.meta.env.VITE_API_BASE_BACKEND?.trim();
 
 const config = {
     // In Docker/nginx use same-origin requests; keep localhost fallback for local `npm start`.
